@@ -12,13 +12,13 @@ _Note:_ Currently the process of adding more information to be visualized involv
 
 ### 2. [Server] Enhance the server-side model
 
- * Open `MulticoreAllocationModel.xtend` in `io.typefox.sprotty.example.multicore.web`.
+ * Open `MulticoreProcessorModel.xtend` in `io.typefox.sprotty.example.multicore.web.diagram`.
  * Add properties to the `AllocatedTask` class.
 
 ### 3. [Server] Implement the text-to-model transformation
 
- * Open `MulticoreAllocationDiagramServer.xtend`in `io.typefox.sprotty.example.multicore.web`.
- * Add code to copy the properties from the `Kernel` instance (part of the textual AST) to the `AllocatedTask` instance in the `createCore(..)` method.
+ * Open `MulticoreAllocationDiagramGenerator.xtend`in `io.typefox.sprotty.example.multicore.web.diagram`.
+ * Add code to copy the properties from the `Kernel` instance (part of the textual AST) to the `AllocatedTask` instance in the `createAllocatedTask(..)` method.
 
 ### 4. [Client] Enhance the client-side model
 
