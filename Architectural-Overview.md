@@ -21,6 +21,9 @@ As sprotty also suitable for a client/server scenario, the graph model has to be
 - `Zoomable`: An element that can be zoomed in and out. Zoom state is described by a number.
 - `Viewport`: An `SModelRoot` that is both, `Zoomable` and `Scrollable`.
 
+### SGraph
+The base architecture of sprotty does not presume that the visualization is a graph with nodes and edges. As this is a common case, we have added the graph abstractions as a library. An `SGraph`contains `SNodes` connected by `SEdges`. `SLabels` denote some text in the diagram, e.g. inside a node. `SCompartments` stand for an area within a node that shows a couple of `SLabels`, like the attribute compartment in the node for a class in a class diagram.
+
 ## Actions
 `Actions` describe a certain operation on the graph model. As plain JSON objects they can be serialized. They are the protocol messages that are exchanged between client and server. In actions, model elements are referred to by ID.
 
