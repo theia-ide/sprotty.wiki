@@ -17,7 +17,7 @@ As sprotty also suitable for a client/server scenario, the graph model has to be
 - `Selectable`: An element can be selected
 - `Moveable`: An element can be moved.
 - `BoundsAware`: An element with a width and height that can be updated
-- `Scrollable`: An element that has stores an additonal `Point` that describes its scrolling state.
+- `Scrollable`: An element that stores an additonal `Point` that describes its scrolling state.
 - `Zoomable`: An element that can be zoomed in and out. Zoom state is described by a number.
 - `Viewport`: An `SModelRoot` that is both, `Zoomable` and `Scrollable`.
 
