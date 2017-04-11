@@ -44,7 +44,7 @@ const flowModule = new ContainerModule((bind, unbind, isBound, rebind) => {
 ```
 
 ## Singleton Bindings
-We use a couple of singletons which are bound in the singelton scope:
+We use a couple of singletons which are bound in the singleton scope:
 ```
 bind(TYPES.ICommandStack).to(CommandStack).inSingletonScope()
 ```
