@@ -14,7 +14,7 @@ class Foo {
 }
 ```
 Notes:
-- We always use symbols like `TYPES.ILogger` for bindings to avoid cycles in JavaScripts import resolution. We had a couple of weird issues when we were using classes directly which are pretty hard to track down. By putting all binding symbols in a common file and namespace, we can avoid this.
+- We always use symbols like `TYPES.ILogger` for bindings to avoid cycles in JavaScript's import resolution. We had a couple of weird issues when we were using classes directly which are pretty hard to track down. By putting all binding symbols in a common file and namespace, we can avoid this.
 - When using symbols, Typescript requires us to explicitly state the type.
 - We currently don't care whether we have dependencies injected as arguments to the constructor or as default values in the fields, as InversifyJS requires us to resolve cyclic dependencies using provider bindings anyway. 
 
@@ -27,7 +27,7 @@ Notes:
 - `@optional` avoids a runtime error when nothing is bound to the symbol.
 
 # DI Provider Side
-InverisfyJS requires us to mark classes as `@injectable`.
+InversifyJS requires us to mark classes as `@injectable`.
 
 # Configuration
 We use `ContainerModules` from InversifyJS to describe the bindings. Each feature defines its own module describing the components it requires. For the entire application, a number of modules are merged, e.g.:
