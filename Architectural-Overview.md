@@ -1,6 +1,3 @@
-
-# Architectural Overview
-
 The base architecture is inspired by Flux and other reactive web frameworks. The key feature is a unidirectional cyclic event flow. As opposed to the classical model-view-controller pattern, the event flow is always clear, will not form feedback loops and should be a lot easier to test.
 
 ![Architecture](./Architecture.png)
