@@ -38,7 +38,7 @@ class FlowModelFactory extends SGraphFactory {
 ```
 
 ## Define the View
-A view maps a model element to its graphical representation. In the following example we use the [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html) syntax to create an SVG group with a `circle` and a `text` element.
+A view maps a model element to its graphical representation. In the following example we use the [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html) syntax to create an SVG group with a `circle` and a `text` element. Here we reuse the pre-defined CircularNodeView, which takes care of computing edge anchors assuming a circular shape.
 
 ```typescript
 export class TaskNodeView extends CircularNodeView {
