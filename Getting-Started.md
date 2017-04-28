@@ -16,11 +16,11 @@ interface TaskNodeSchema extends SNodeSchema {
 
 class TaskNode extends SNode {
     name: string = ''
-    status?: string
+    status: string = ''
 }
 ```
 
-The TaskNodeSchema is used to feed model contents into the Sprotty view, while the TaskNode represents the elements inside the view. Then you need to adapt the model factory so it knows when to create instances of TaskNode:
+The TaskNodeSchema is used to feed model contents into the Sprotty application, while the TaskNode represents the elements inside the application. Then you need to adapt the model factory so it knows when to create instances of TaskNode:
 
 ```typescript
 class FlowModelFactory extends SGraphFactory {
@@ -38,7 +38,53 @@ class FlowModelFactory extends SGraphFactory {
 ```
 
 ## Define the View
-TODO
+A view maps a model element to its graphical representation. In the following example we use the [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html) syntax to create an SVG group with a `circle` and a `text` element.
+
+```typescript
+export class TaskNodeView extends CircularNodeView {
+    render(node: TaskNode, context: RenderingContext): VNode {
+        const radius = this.getRadius(node)
+        return <g key={node.id} id={node.id} >
+            <circle class-task={true}
+                    class-running={node.status == 'running'}
+                    class-finished={node.status == 'finished'}
+                    r={radius} cx={radius} cy={radius}></circle>
+            <text x={radius} y={radius + 5} class-text={true}>{node.name}</text>
+        </g>
+    }
+
+    protected getRadius(node: TaskNode) {
+        return 20
+    }
+}
+```
+
+The SVG elements are styled with CSS:
+
+```css
+.task {
+    fill: #c0e0fc;
+    stroke: #444;
+    stroke-width: 1;
+}
+
+.running {
+    fill: #f00;
+}
+
+.finished {
+    fill: #0f0;
+}
+
+.text {
+    stroke-width: 0;
+    stroke: #000;
+    fill: #000;
+    font-family: sans-serif;
+    font-size: 11pt;
+    text-anchor: middle;
+}
+```
 
 ## Configure your Application
 TODO
