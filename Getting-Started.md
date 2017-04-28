@@ -6,7 +6,36 @@ The main steps to obtain a Sprotty diagram are the following:
  4. Connect to a model source, either local or remote
 
 ## Define the Model
-TODO
+Sprotty comes with a set of model classes that you can reuse for your application, e.g. `SNode` and `SEdge` for graphs and `SChildElement` for other views. However, it is often necessary to add application-specific properties to model elements, so their graphical views can be parameterized. For example, the following code defines a schema interface and a model class:
+
+```typescript
+interface TaskNodeSchema extends SNodeSchema {
+    name?: string
+    status?: string
+}
+
+class TaskNode extends SNode {
+    name: string = ''
+    status?: string
+}
+```
+
+The TaskNodeSchema is used to feed model contents into the Sprotty view, while the TaskNode represents the elements inside the view. Then you need to adapt the model factory so it knows when to create instances of TaskNode:
+
+```typescript
+class FlowModelFactory extends SGraphFactory {
+    createElement(schema: SModelElementSchema, parent?: SParentElement): SChildElement {
+        if (this.isTaskNodeSchema(schema))
+            return this.initializeChild(new TaskNode(), schema, parent)
+        else
+            return super.createElement(schema, parent)
+    }
+
+    isTaskNodeSchema(schema: SModelElementSchema): schema is TaskNodeSchema {
+        return getBasicType(schema) == 'task'
+    }
+}
+```
 
 ## Define the View
 TODO
