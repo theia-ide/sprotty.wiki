@@ -87,7 +87,64 @@ The SVG elements are styled with CSS:
 ```
 
 ## Configure your Application
-TODO
+As described in [Dependency Injection](https://github.com/TypeFox/sprotty/wiki/Dependency-Injection), the configuration of a Sprotty application is done using [InversifyJS](https://github.com/inversify/InversifyJS). We recommend to define your InversifyJS Container in a file named `di.config.ts`, which could look like this:
+
+```typescript
+const flowModule = new ContainerModule((bind, unbind, isBound, rebind) => {
+    rebind(TYPES.IModelFactory).to(FlowModelFactory).inSingletonScope()
+})
+
+const container = new Container()
+container.load(defaultModule, viewportModule, boundsModule, fadeModule, selectModule, moveModule, flowModule)
+export default container
+
+const viewRegistry = container.get<ViewRegistry>(TYPES.ViewRegistry)
+viewRegistry.register('task', TaskNodeView)
+viewRegistry.register('edge', PolylineEdgeView)
+```
+
+With `container.load(...)` you can choose which features your application should support, e.g. selecting or moving elements. Then the view classes are assigned to model element types using the ViewRegistry.
 
 ## Connect the Model Source
-TODO
+Sprotty supports two kinds of model sources:
+
+ * LocalModelSource allows to create models directly in TypeScript or JavaScript.
+ * WebSocketDiagramServer delegates to a remote source that is connected via web socket.
+
+In this guide we consider the local variant. Add the following line to your ContainerModule (named `flowModule` in the example configuration above) in order to enable the model source:
+
+```typescript
+bind(TYPES.ModelSource).to(LocalModelSource).inSingletonScope()
+```
+
+Afterwards you can use the LocalModelSource to initialize and update the model. For example, the following code creates a graph with two task nodes connected with an edge:
+
+```typescript
+const graph: SGraphSchema = {
+    type: 'graph',
+    id: 'root',
+    children: [
+        {
+            type: 'task',
+            id: 'task01',
+            name: 'First Task',
+            status: 'finished'
+        } as TaskNodeSchema,
+        {
+            type: 'task',
+            id: 'task02',
+            name: 'Second Task',
+            status: 'running'
+        } as TaskNodeSchema,
+        {
+            type: 'edge',
+            id: 'edge01',
+            sourceId: 'task01',
+            targetId: 'task02'
+        } as SEdgeSchema
+    ]
+}
+
+const modelSource = container.get<LocalModelSource>(TYPES.ModelSource)
+modelSource.setModel(graph)
+```
