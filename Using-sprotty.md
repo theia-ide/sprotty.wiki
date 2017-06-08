@@ -1,6 +1,6 @@
 # Using a sprotty diagram
 
-The _CTRL_ key in the following is the _CMD_ key on Mac. sprotty currently works best on Chrome.
+The _CTRL_ key in the following is the _CMD_ key on Mac. sprotty is developed using Chrome as a browser. If you experience issues on other browsers, don't hesitate to [file them](https://github.com/TypeFox/sprotty/issues/new).
 
 ## Mouse
 
