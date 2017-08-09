@@ -4,3 +4,4 @@ Welcome to the sprotty wiki! We recommend to read the following pages to learn h
  * [Getting started](https://github.com/TypeFox/sprotty/wiki/Getting-Started) &ndash; the basic steps to create a graphical view
  * [Architectural overview](https://github.com/TypeFox/sprotty/wiki/Architectural-Overview) &ndash; concepts you should understand before implementing applications with sprotty
  * [Dependency injection](https://github.com/TypeFox/sprotty/wiki/Dependency-Injection) &ndash; the core technology for adapting sprotty to your needs
+ * [Client-server protocol](https://github.com/theia-ide/sprotty/wiki/Client-Server-Protocol) &ndash; how the sprotty client and server communicate with each other
