@@ -39,7 +39,7 @@ If no client-side layout is necessary, the `ILayoutEngine` can be invoked direct
 
 The primary purpose of the diagram server is to provide models. The protocol for setting or updating the model differs depending on how the layout is computed.
 
-In the following, _C &rarr; S_ denotes a message from the client to the server, and _S &rarr; C_ denotes a message from the server to the client.
+In the following, _C &rarr; S_ denotes a message from the client to the server, and _C &larr; S_ denotes a message from the server to the client.
 
 ### A) No Layout Computation / Server-Only Layout
 
@@ -47,9 +47,9 @@ In this scenario, the server needs to provide a model with complete layout infor
 
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
-    2. _S &rarr; C:_ SetModelAction
+    2. _C &larr; S:_ SetModelAction
  * Server updates the model
-    1. _S &rarr; C:_ UpdateModelAction
+    1. _C &larr; S:_ UpdateModelAction
 
 ### B) Client-Only Layout
 
@@ -57,9 +57,9 @@ The server sends `RequestBoundsAction` to the client instead of updating the mod
 
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
-    2. _S &rarr; C:_ RequestBoundsAction
+    2. _C &larr; S:_ RequestBoundsAction
  * Server updates the model
-    1. _S &rarr; C:_ RequestBoundsAction
+    1. _C &larr; S:_ RequestBoundsAction
 
 ### C) Client and Server Layout
 
@@ -67,13 +67,13 @@ Same as scenario B), but here the `ComputedBoundsAction` is processed on the ser
 
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
-    2. _S &rarr; C:_ RequestBoundsAction
+    2. _C &larr; S:_ RequestBoundsAction
     3. _C &rarr; S:_ ComputedBoundsAction
-    4. _S &rarr; C:_ UpdateModelAction
+    4. _C &larr; S:_ UpdateModelAction
  * Server updates the model
-    1. _S &rarr; C:_ RequestBoundsAction
+    1. _C &larr; S:_ RequestBoundsAction
     2. _C &rarr; S:_ ComputedBoundsAction
-    3. _S &rarr; C:_ UpdateModelAction
+    3. _C &larr; S:_ UpdateModelAction
 
 ## Show and Hide Popups
 
@@ -81,9 +81,9 @@ Usually popups are shown when the user hovers the mouse cursor over an element, 
 
  * Client requests a hover popup
     1. _C &rarr; S:_ RequestPopupModelAction
-    2. _S &rarr; C:_ SetPopupModelAction
+    2. _C &larr; S:_ SetPopupModelAction
  * Server updates the popup spontaneously
-    1. _S &rarr; C:_ SetPopupModelAction
+    1. _C &larr; S:_ SetPopupModelAction
 
 ## Change Selection
 
@@ -92,4 +92,4 @@ Usually the selection is changed by the user by clicking on model elements. The 
  * Client notifies about changed selection
     1. _C &rarr; S:_ SelectAction
  * Server changes the selection spontaneously
-    1. _S &rarr; C:_ SelectAction
+    1. _C &larr; S:_ SelectAction
