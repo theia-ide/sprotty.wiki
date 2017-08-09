@@ -66,9 +66,28 @@ The server sends `RequestBoundsAction` to the client instead of updating the mod
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
     2. _S &rarr; C:_ RequestBoundsAction
-    1. _C &rarr; S:_ ComputedBoundsAction
-    1. _S &rarr; C:_ UpdateModelAction
+    3. _C &rarr; S:_ ComputedBoundsAction
+    4. _S &rarr; C:_ UpdateModelAction
  * Server updates the model
-    2. _S &rarr; C:_ RequestBoundsAction
-    1. _C &rarr; S:_ ComputedBoundsAction
-    1. _S &rarr; C:_ UpdateModelAction
+    1. _S &rarr; C:_ RequestBoundsAction
+    2. _C &rarr; S:_ ComputedBoundsAction
+    3. _S &rarr; C:_ UpdateModelAction
+
+## Show and Hide Popups
+
+Usually popups are shown when the user hovers the mouse cursor over an element, and they are hidden when the cursor leaves the element. The server might also show and hide popups spontaneously by sending a `SetPopupModelAction`. An existing popup is hidden by setting a new popup model with `NONE` as root element type.
+
+ * Client requests a hover popup
+    1. _C &rarr; S:_ RequestPopupModelAction
+    2. _S &rarr; C:_ SetPopupModelAction
+ * Server updates the popup spontaneously
+    1. _S &rarr; C:_ SetPopupModelAction
+
+## Change Selection
+
+Usually the selection is changed by the user by clicking on model elements. The server might also manipulate the selection spontaneously by sending a `SelectAction`.
+
+ * Client notifies about changed selection
+    1. _C &rarr; S:_ SelectAction
+ * Server changes the selection spontaneously
+    1. _S &rarr; C:_ SelectAction
