@@ -6,7 +6,7 @@ The approach for computing model layouts has a strong influence on the client-se
 
 Both the client and the server may have their share in computing the layout. Usually the client is responsible for the _micro layout_, that is the positioning and size computation for labels and other elements that add visual information to composite elements such as nodes. The server, in turn, is responsible for the _macro layout_, that is the arrangement of the main model elements (e.g. nodes and edges) with the goal of optimizing visual clarity and readability. Macro layout computation depends on the results of micro layout computation, hence the client computes its layout before the server does. With the default settings, client layout is switched _on_ and server layout is switched _off_.
 
-### Client
+### Client Layout
 
 In the client the layout approach is configured with the `ViewerOptions`:
 
@@ -22,7 +22,7 @@ Client-side layouts are selected with the `layout` property of model elements th
  1. A `RequestBoundsAction` is received and the model is rendered invisibly, e.g. by assigning its containing DOM element a width and height of zero. The locally used fonts and CSS styles are applied during this _hidden_ rendering phase. The resulting size information is used to invoke the selected layouts, and the updated bounds are written into a `ComputedBoundsAction`.
  2. The model source takes care of applying the bounds stored in the `ComputedBoundsAction` to the model, and then initiates the visible rendering of the updated model with a `SetModelAction` or `UpdateModelAction`.
 
-### Server
+### Server Layout
 
 On the server, the layout approach is configured on a `DefaultDiagramServer` instance:
 
@@ -31,7 +31,7 @@ diagramServer.setNeedsClientLayout(true);
 diagramServer.setNeedsServerLayout(false);
 ```
 
-The server-side layout is configured with an implementation of `ILayoutEngine`. Either bind it through dependency injection or set it directly on a `DefaultDiagramServer` instance. For graph-like models the `ElkLayoutEngine` can be used, which uses the [Eclipse Layout Kernel (ELK)](https://www.eclipse.org/elk/).
+The server-side layout is configured with an implementation of `ILayoutEngine`. Either bind it through dependency injection or set it directly on a `DefaultDiagramServer` instance. For graph-like models the `ElkLayoutEngine` can be used, which employs the [Eclipse Layout Kernel (ELK)](https://www.eclipse.org/elk/).
 
 If no client-side layout is necessary, the `ILayoutEngine` can be invoked directly after a new model is available. Otherwise the two-phase process explained above must be initiated, first triggering a hidden rendering and then invoking the server-side layout with the updated bounds.
 
@@ -53,7 +53,7 @@ In this scenario, the server needs to provide a model with complete layout infor
 
 ### B) Client-Only Layout
 
-The server sends `RequestBoundsAction` to the client instead of updating the model directly. The client
+The server sends `RequestBoundsAction` to the client instead of updating the model directly. The client does not forward the resulting `ComputedBoundsAction` to the server because that would be an unnecessary round-trip. The updated bounds are applied locally in the client instead.
 
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
@@ -62,6 +62,8 @@ The server sends `RequestBoundsAction` to the client instead of updating the mod
     1. _S &rarr; C:_ RequestBoundsAction
 
 ### C) Client and Server Layout
+
+Same as scenario B), but here the `ComputedBoundsAction` is processed on the server so it can apply its own layout engine to the updated model.
 
  * Client requests a model
     1. _C &rarr; S:_ RequestModelAction
