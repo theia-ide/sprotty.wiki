@@ -4,7 +4,11 @@ This page describes the protocol between a sprotty client and its model source. 
 
 The approach for computing model layouts has a strong influence on the client-server protocol, therefore we address this topic before going into more details on the protocol itself.
 
-Both the client and the server may have their share in computing the layout. In the client this is configured with the `ViewerOptions`:
+Both the client and the server may have their share in computing the layout. Usually the client is responsible for the _micro layout_, that is the positioning and size computation for labels and other elements that add visual information to composite elements such as nodes. The server, in turn, is responsible for the _macro layout_, that is the arrangement of the main model elements (e.g. nodes and edges) with the goal of optimizing visual clarity and readability. Macro layout computation depends on the results of micro layout computation, hence the client computes its layout before the server does. With the default settings, client layout is switched _on_ and server layout is switched _off_.
+
+### Client
+
+In the client the layout approach is configured with the `ViewerOptions`:
 
 ```javascript
 overrideViewerOptions(container, {
@@ -13,27 +17,58 @@ overrideViewerOptions(container, {
 });
 ```
 
-In the server these options are set on a `DefaultDiagramServer` instance:
+Client-side layouts are selected with the `layout` property of model elements that support this, such as SNode and SCompartment. `hbox`, `vbox`, and `stack` are built-in layout types that can be used here. The layout is computed in two phases:
+
+ 1. A `RequestBoundsAction` is received and the model is rendered invisibly, e.g. by assigning its containing DOM element a width and height of zero. The locally used fonts and CSS styles are applied during this _hidden_ rendering phase. The resulting size information is used to invoke the selected layouts, and the updated bounds are written into a `ComputedBoundsAction`.
+ 2. The model source takes care of applying the bounds stored in the `ComputedBoundsAction` to the model, and then initiates the visible rendering of the updated model with a `SetModelAction` or `UpdateModelAction`.
+
+### Server
+
+On the server, the layout approach is configured on a `DefaultDiagramServer` instance:
 
 ```java
 diagramServer.setNeedsClientLayout(true);
 diagramServer.setNeedsServerLayout(false);
 ```
 
-Usually the client is responsible for the _micro layout_, that is the positioning and size computation for labels and other elements that add visual information to composite elements such as nodes. The server, in turn, is responsible for the _macro layout_, that is the arrangement of the main model elements (e.g. nodes and edges) with the goal of optimizing visual clarity and readability. Macro layout computation depends on the results of micro layout computation, hence the client computes its layout before the server does. With the default settings, client layout is switched _on_ and server layout is switched _off_.
+The server-side layout is configured with an implementation of `ILayoutEngine`. Either bind it through dependency injection or set it directly on a `DefaultDiagramServer` instance. For graph-like models the `ElkLayoutEngine` can be used, which uses the [Eclipse Layout Kernel (ELK)](https://www.eclipse.org/elk/).
 
-Client layouts are selected with the `layout` property of model elements that support this, such as SNode and SCompartment. `hbox`, `vbox`, and `stack` are built-in layout types that can be used here.
-
-On the server, the layout is configured with an implementation of `ILayoutEngine`. Either bind it through dependency injection or set it directly on a `DefaultDiagramServer` instance. For graph-like models the `ElkLayoutEngine` can be used, which uses the [Eclipse Layout Kernel (ELK)](https://www.eclipse.org/elk/).
+If no client-side layout is necessary, the `ILayoutEngine` can be invoked directly after a new model is available. Otherwise the two-phase process explained above must be initiated, first triggering a hidden rendering and then invoking the server-side layout with the updated bounds.
 
 ## Set and Update the Model
 
 The primary purpose of the diagram server is to provide models. The protocol for setting or updating the model differs depending on how the layout is computed.
 
-### No Layout Computation
+In the following, _C &rarr; S_ denotes a message from the client to the server, and _S &rarr; C_ denotes a message from the server to the client.
 
-In this scenario, the server needs to provide a model with complete layout information, so no further processing is required.
+### A) No Layout Computation / Server-Only Layout
+
+In this scenario, the server needs to provide a model with complete layout information, so no further processing by the client is required.
 
  * Client requests a model
-    1. _Client:_ RequestModelAction
-    2. _Server:_ SetModelAction
+    1. _C &rarr; S:_ RequestModelAction
+    2. _S &rarr; C:_ SetModelAction
+ * Server updates the model
+    1. _S &rarr; C:_ UpdateModelAction
+
+### B) Client-Only Layout
+
+The server sends `RequestBoundsAction` to the client instead of updating the model directly. The client
+
+ * Client requests a model
+    1. _C &rarr; S:_ RequestModelAction
+    2. _S &rarr; C:_ RequestBoundsAction
+ * Server updates the model
+    1. _S &rarr; C:_ RequestBoundsAction
+
+### C) Client and Server Layout
+
+ * Client requests a model
+    1. _C &rarr; S:_ RequestModelAction
+    2. _S &rarr; C:_ RequestBoundsAction
+    1. _C &rarr; S:_ ComputedBoundsAction
+    1. _S &rarr; C:_ UpdateModelAction
+ * Server updates the model
+    2. _S &rarr; C:_ RequestBoundsAction
+    1. _C &rarr; S:_ ComputedBoundsAction
+    1. _S &rarr; C:_ UpdateModelAction
