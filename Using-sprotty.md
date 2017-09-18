@@ -11,7 +11,7 @@ The _CTRL_ key in the following is the _CMD_ key on Mac.
 * left-click: toggle selection
 * CTRL-click: add to/remove from selection
 * left-click drag: move selection (when on selected element)
-* right-click drag: pan viewport
+* left-click drag: pan viewport (when on diagram background)
 * mouse wheel: zoom
 
 ## Touchpad
