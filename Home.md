@@ -5,3 +5,4 @@ Welcome to the sprotty wiki! We recommend to read the following pages to learn h
  * [Architectural overview](https://github.com/TypeFox/sprotty/wiki/Architectural-Overview) &ndash; concepts you should understand before implementing applications with sprotty
  * [Dependency injection](https://github.com/TypeFox/sprotty/wiki/Dependency-Injection) &ndash; the core technology for adapting sprotty to your needs
  * [Client-server protocol](https://github.com/theia-ide/sprotty/wiki/Client-Server-Protocol) &ndash; how the sprotty client and server communicate with each other
+ * [Browsers and Compatibility](https://github.com/theia-ide/sprotty/wiki/Browsers-and-Compatibility) &ndash; lists our efforts to keep compatible to many browsers
