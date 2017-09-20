@@ -18,6 +18,7 @@ Workarounds in Code:
 Workarounds in Code
 - use `Element#parentNode` instead of `Element#parentElement` to traverse DOM (the latter returns `null` for SVG elements)
 - doesn't support CSS property `dominant-baseline` on `text` elements ([link](https://msdn.microsoft.com/en-us/library/gg558060(v=vs.85).aspx)). We therefore need to apply a layout to center text vertically, e.g. for the icon in the class diagram example.
+- imported CSS stylesheets are not listed in `document.styleSheets` but in the non-standard `styleSheet.imports` of the importer. 
 
 Polyfills:
 - `dom4` to add `classList` to `SVGElements`
