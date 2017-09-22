@@ -36,3 +36,14 @@ Workarounds in Code:
 Polyfills:
 - `core-js` to shim ES6 features
 - all from MS Edge
+
+## Eclipse
+
+### Windows
+Eclipse's Internal Web browser uses Microsoft IE on Windows.
+Bug:
+- If the language in the internet options of IE is German, SVG export will produce numbers with comma as decimal delimiter instead of a dot. These SVGs are broken. See this [bug](https://bugs.eclipse.org/bugs/show_bug.cgi?id=522573).
+
+### Other platforms
+No issues yet
+
