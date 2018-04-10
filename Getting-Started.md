@@ -29,8 +29,8 @@ A view maps a model element to its graphical representation. In the following ex
 export class TaskNodeView implements IView {
     render(node: Readonly<TaskNode>, context: RenderingContext): VNode {
         const radius = 20;
-        // In this context, the coordinates (0,0) should mark the upper left corner
-        // of the node, thus we shift all elements by the radius of the circle.
+        // In this context, the coordinates (0,0) mark the upper left corner of
+        // the node, thus we shift all elements by the radius of the circle.
         return <g>
             <circle class-sprotty-node={true} class-task={true}
                     class-running={node.status === 'running'}
@@ -74,24 +74,24 @@ As described in [Dependency Injection](https://github.com/TypeFox/sprotty/wiki/D
 
 ```typescript
 const flowModule = new ContainerModule((bind, unbind, isBound, rebind) => {
-    rebind(TYPES.IModelFactory).to(FlowModelFactory).inSingletonScope()
+    rebind(TYPES.IModelFactory).to(SGraphFactory).inSingletonScope();
     bind<SModelElementRegistration>(TYPES.SModelElementRegistration).toConstantValue({
         type: 'task',
         constr: TaskNode
     });
-})
+});
 
-const container = new Container()
-container.load(defaultModule, viewportModule, boundsModule, fadeModule, selectModule, moveModule, flowModule)
-export default container
+const container = new Container();
+container.load(defaultModule, viewportModule, boundsModule, fadeModule, selectModule, moveModule, flowModule);
+export default container;
 
-const viewRegistry = container.get<ViewRegistry>(TYPES.ViewRegistry)
+const viewRegistry = container.get<ViewRegistry>(TYPES.ViewRegistry);
 viewRegistry.register('graph', SGraphView);
-viewRegistry.register('task', TaskNodeView)
-viewRegistry.register('edge', PolylineEdgeView)
+viewRegistry.register('task', TaskNodeView);
+viewRegistry.register('edge', PolylineEdgeView);
 ```
 
-With `container.load(...)` you can choose which features your application should support, e.g. selecting or moving elements. Then the view classes are assigned to model element types using the ViewRegistry.
+With `container.load(...)` you can include all Sprotty modules that are required by your application. Then the view classes are assigned to model element types using the ViewRegistry.
 
 ## Connect the Model Source
 Sprotty supports two kinds of model sources:
