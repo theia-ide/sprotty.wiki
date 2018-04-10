@@ -75,14 +75,15 @@ As described in [Dependency Injection](https://github.com/TypeFox/sprotty/wiki/D
 ```typescript
 const flowModule = new ContainerModule((bind, unbind, isBound, rebind) => {
     rebind(TYPES.IModelFactory).to(SGraphFactory).inSingletonScope();
-    bind<SModelElementRegistration>(TYPES.SModelElementRegistration).toConstantValue({
+    bind(TYPES.SModelElementRegistration).toConstantValue({
         type: 'task',
         constr: TaskNode
     });
 });
 
 const container = new Container();
-container.load(defaultModule, viewportModule, boundsModule, fadeModule, selectModule, moveModule, flowModule);
+container.load(defaultModule, viewportModule, boundsModule, fadeModule,
+               selectModule, moveModule, flowModule);
 export default container;
 
 const viewRegistry = container.get<ViewRegistry>(TYPES.ViewRegistry);
