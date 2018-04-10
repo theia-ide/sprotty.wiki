@@ -27,14 +27,16 @@ A view maps a model element to its graphical representation. In the following ex
 
 ```typescript
 export class TaskNodeView implements IView {
-    render(node: TaskNode, context: RenderingContext): VNode {
+    render(node: Readonly<TaskNode>, context: RenderingContext): VNode {
         const radius = 20;
-        return <g key={node.id} id={node.id} >
-            <circle class-task={true}
-                    class-running={node.status == 'running'}
-                    class-finished={node.status == 'finished'}
+        // In this context, the coordinates (0,0) should mark the upper left corner
+        // of the node, thus we shift all elements by the radius of the circle.
+        return <g>
+            <circle class-sprotty-node={true} class-task={true}
+                    class-running={node.status === 'running'}
+                    class-finished={node.status === 'finished'}
                     r={radius} cx={radius} cy={radius}></circle>
-            <text x={radius} y={radius + 5} class-text={true}>{node.name}</text>
+            <text x={radius} y={radius + 5}>{node.name}</text>
         </g>;
     }
 }
@@ -43,21 +45,21 @@ export class TaskNodeView implements IView {
 The SVG elements are styled with CSS:
 
 ```css
-.task {
+.sprotty-node.task {
     fill: #c0e0fc;
     stroke: #444;
     stroke-width: 1;
 }
 
-.running {
+.sprotty-node.task.running {
     fill: #f00;
 }
 
-.finished {
+.sprotty-node.task.finished {
     fill: #0f0;
 }
 
-.text {
+text {
     stroke-width: 0;
     stroke: #000;
     fill: #000;
