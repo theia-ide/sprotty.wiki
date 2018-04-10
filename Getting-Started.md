@@ -20,41 +20,22 @@ class TaskNode extends SNode {
 }
 ```
 
-The TaskNodeSchema is used to feed model contents into the Sprotty application, while the TaskNode represents the elements inside the application. Then you need to adapt the model factory so it knows when to create instances of TaskNode:
-
-```typescript
-class FlowModelFactory extends SGraphFactory {
-    createElement(schema: SModelElementSchema, parent?: SParentElement): SChildElement {
-        if (this.isTaskNodeSchema(schema))
-            return this.initializeChild(new TaskNode(), schema, parent)
-        else
-            return super.createElement(schema, parent)
-    }
-
-    isTaskNodeSchema(schema: SModelElementSchema): schema is TaskNodeSchema {
-        return getBasicType(schema) == 'task'
-    }
-}
-```
+The TaskNodeSchema is used to feed model contents into the Sprotty application, while the TaskNode represents the elements inside the application. You can skip the schema type if the models are created on the server (in that case you need a server-side representation of the JSON schema).
 
 ## Define the View
-A view maps a model element to its graphical representation. In the following example we use the [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html) syntax to create an SVG group with a `circle` and a `text` element. Here we reuse the pre-defined CircularNodeView, which takes care of computing edge anchors assuming a circular shape.
+A view maps a model element to its graphical representation. In the following example we use the [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html) syntax to create an SVG group with a `circle` and a `text` element.
 
 ```typescript
-export class TaskNodeView extends CircularNodeView {
+export class TaskNodeView implements IView {
     render(node: TaskNode, context: RenderingContext): VNode {
-        const radius = this.getRadius(node)
+        const radius = 20;
         return <g key={node.id} id={node.id} >
             <circle class-task={true}
                     class-running={node.status == 'running'}
                     class-finished={node.status == 'finished'}
                     r={radius} cx={radius} cy={radius}></circle>
             <text x={radius} y={radius + 5} class-text={true}>{node.name}</text>
-        </g>
-    }
-
-    protected getRadius(node: TaskNode) {
-        return 20
+        </g>;
     }
 }
 ```
@@ -92,6 +73,10 @@ As described in [Dependency Injection](https://github.com/TypeFox/sprotty/wiki/D
 ```typescript
 const flowModule = new ContainerModule((bind, unbind, isBound, rebind) => {
     rebind(TYPES.IModelFactory).to(FlowModelFactory).inSingletonScope()
+    bind<SModelElementRegistration>(TYPES.SModelElementRegistration).toConstantValue({
+        type: 'task',
+        constr: TaskNode
+    });
 })
 
 const container = new Container()
@@ -99,6 +84,7 @@ container.load(defaultModule, viewportModule, boundsModule, fadeModule, selectMo
 export default container
 
 const viewRegistry = container.get<ViewRegistry>(TYPES.ViewRegistry)
+viewRegistry.register('graph', SGraphView);
 viewRegistry.register('task', TaskNodeView)
 viewRegistry.register('edge', PolylineEdgeView)
 ```
